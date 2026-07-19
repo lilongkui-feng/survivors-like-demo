@@ -1,0 +1,22 @@
+# Godot editor cache and imported artifacts
+.godot/
+*.import
+
+# Local operating-system files and editor state
+.DS_Store
+.idea/
+.vscode/
+.!*
+
+# Secrets and local configuration
+.env
+.env.*
+*.pem
+*.key
+*.p12
+
+# Temporary scratch files
+_test*.txt
+_cp_result.txt
+scripts/**/_test*
+scripts/**/_cp_result*

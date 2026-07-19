@@ -1,0 +1,90 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scenes/main.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/enemy/spawn_director.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/upgrade_panel.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chest_panel.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/elite_warning.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/ui/item_hint.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/result_screen.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/synergy_notification.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/ui/settings_panel.tscn" id="11"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Ground" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
+color = Color(0.15, 0.15, 0.18, 1.0)
+
+[node name="Player" parent="." instance=ExtResource("2")]
+
+[node name="SpawnDirector" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="HealthLabel" type="Label" parent="HUD"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 150.0
+offset_bottom = 30.0
+text = "HP: 100/100"
+
+[node name="ExpBarBg" type="ColorRect" parent="HUD"]
+color = Color(0.15, 0.15, 0.18, 1.0)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 34.0
+offset_right = 310.0
+offset_bottom = 46.0
+
+[node name="ExpBarFill" type="ColorRect" parent="HUD"]
+color = Color(0.2, 0.5, 1.0, 1.0)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 34.0
+offset_right = 10.0
+offset_bottom = 46.0
+
+[node name="LevelLabel" type="Label" parent="HUD"]
+offset_left = 270.0
+offset_top = 10.0
+offset_right = 370.0
+offset_bottom = 30.0
+text = "Lv. 1"
+horizontal_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="HUD"]
+offset_left = 500.0
+offset_top = 10.0
+offset_right = 630.0
+offset_bottom = 30.0
+text = "Time: 180"
+horizontal_alignment = 2
+
+[node name="KillCountLabel" type="Label" parent="HUD"]
+offset_left = 10.0
+offset_top = 318.0
+offset_right = 200.0
+offset_bottom = 340.0
+text = "Kills: 0"
+
+[node name="UpgradePanel" parent="." instance=ExtResource("4")]
+
+[node name="ResultScreen" parent="." instance=ExtResource("9")]
+
+[node name="DebugOverlay" parent="." instance=ExtResource("5")]
+
+[node name="ChestPanel" parent="." instance=ExtResource("6")]
+
+[node name="EliteWarning" parent="." instance=ExtResource("7")]
+
+[node name="ItemHint" parent="." instance=ExtResource("8")]
+
+[node name="SynergyNotification" parent="." instance=ExtResource("10")]
+
+[node name="SettingsPanel" parent="." instance=ExtResource("11")]
